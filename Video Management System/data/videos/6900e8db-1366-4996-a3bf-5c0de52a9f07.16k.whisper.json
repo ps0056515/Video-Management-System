@@ -1,0 +1,538 @@
+{
+	"systeminfo": "WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "base",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"text": {
+			"ctx": 448,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"mels": 80,
+		"ftype": 9
+	},
+	"params": {
+		"model": "C:\\whispercpp\\models\\ggml-base-q5_1.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,920"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5920
+			},
+			"text": " Welcome back Aliens, my name is Naveen Weddy and finally we are starting with a series on Python or Python."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,920",
+				"to": "00:00:11,400"
+			},
+			"offsets": {
+				"from": 5920,
+				"to": 11400
+			},
+			"text": " It is a matter of how you pronounce it. What matters is it is one of the fastest growing language."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,400",
+				"to": "00:00:17,240"
+			},
+			"offsets": {
+				"from": 11400,
+				"to": 17240
+			},
+			"text": " In what terms? In terms of number of developers who are using it, in terms of the number of libraries we have,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,240",
+				"to": "00:00:22,640"
+			},
+			"offsets": {
+				"from": 17240,
+				"to": 22640
+			},
+			"text": " in terms of number of companies who are using it and in terms of the areas you can implement it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,640",
+				"to": "00:00:28,960"
+			},
+			"offsets": {
+				"from": 22640,
+				"to": 28960
+			},
+			"text": " You talk about machine learning, you talk about GUI, software development, web development, you can use it everywhere."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,960",
+				"to": "00:00:33,280"
+			},
+			"offsets": {
+				"from": 28960,
+				"to": 33280
+			},
+			"text": " And that's why it is also called as a general purpose language."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,280",
+				"to": "00:00:38,720"
+			},
+			"offsets": {
+				"from": 33280,
+				"to": 38720
+			},
+			"text": " So in this video we are going to talk about what is Python and why it is so useful and why you should learn it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,720",
+				"to": "00:00:48,000"
+			},
+			"offsets": {
+				"from": 38720,
+				"to": 48000
+			},
+			"text": " So what is Python? As I mentioned, Python is a programming language of course, but it is also an interpreted, object oriented and high level language."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:48,000",
+				"to": "00:00:54,640"
+			},
+			"offsets": {
+				"from": 48000,
+				"to": 54640
+			},
+			"text": " Now does it mean you cannot do procedures here? You can, it also supports procedural programming as well as object oriented."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:54,640",
+				"to": "00:00:57,920"
+			},
+			"offsets": {
+				"from": 54640,
+				"to": 57920
+			},
+			"text": " It depends upon your purpose, right? You can use it the way you want."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,920",
+				"to": "00:01:04,160"
+			},
+			"offsets": {
+				"from": 57920,
+				"to": 64160
+			},
+			"text": " But why Python is so famous? We have C++, Java, JavaScript, and still Python is famous?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,160",
+				"to": "00:01:14,160"
+			},
+			"offsets": {
+				"from": 64160,
+				"to": 74160
+			},
+			"text": " Now some people say that Python is a new language. And not exactly. Java came into picture in 1995 and Python came in 1989."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,160",
+				"to": "00:01:20,960"
+			},
+			"offsets": {
+				"from": 74160,
+				"to": 80960
+			},
+			"text": " So it is way before Java, right? Now so when Java came into picture, the enterprise market, you know, everyone started using Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:20,960",
+				"to": "00:01:25,520"
+			},
+			"offsets": {
+				"from": 80960,
+				"to": 85520
+			},
+			"text": " But then Python was there, you know, it was there for other people to use example."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:25,520",
+				"to": "00:01:29,520"
+			},
+			"offsets": {
+				"from": 85520,
+				"to": 89520
+			},
+			"text": " Let's say if you want to learn a language for the first time, Python was there."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:29,520",
+				"to": "00:01:36,160"
+			},
+			"offsets": {
+				"from": 89520,
+				"to": 96160
+			},
+			"text": " But now since the advancement of machine learning AI, this is a field where we have research scientists,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,160",
+				"to": "00:01:39,280"
+			},
+			"offsets": {
+				"from": 96160,
+				"to": 99280
+			},
+			"text": " they don't want to spend much time on learning programming language."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:39,280",
+				"to": "00:01:45,520"
+			},
+			"offsets": {
+				"from": 99280,
+				"to": 105520
+			},
+			"text": " So what they do, they went for the easiest language available and the easiest language available in the market is Python."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,520",
+				"to": "00:01:50,640"
+			},
+			"offsets": {
+				"from": 105520,
+				"to": 110640
+			},
+			"text": " And yes, Python is damn easy. It is much simpler than C++ and Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:50,640",
+				"to": "00:01:54,960"
+			},
+			"offsets": {
+				"from": 110640,
+				"to": 114960
+			},
+			"text": " That's why most of the colleges and schools, they are teaching Python."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:54,960",
+				"to": "00:02:00,160"
+			},
+			"offsets": {
+				"from": 114960,
+				"to": 120160
+			},
+			"text": " You might be thinking which company uses Python. Now let's just list those small, small companies who use"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:00,160",
+				"to": "00:02:05,600"
+			},
+			"offsets": {
+				"from": 120160,
+				"to": 125600
+			},
+			"text": " Python. We have Google, we have YouTube, we have Dropbox. So we can see we have all these companies who"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:05,600",
+				"to": "00:02:12,880"
+			},
+			"offsets": {
+				"from": 125600,
+				"to": 132880
+			},
+			"text": " are using Python as a main language or as a support language example. Let's say Google has so many features."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:12,880",
+				"to": "00:02:18,640"
+			},
+			"offsets": {
+				"from": 132880,
+				"to": 138640
+			},
+			"text": " Some of those features is code and in Python. Now in the same way, we have this one of the big website"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:18,640",
+				"to": "00:02:24,880"
+			},
+			"offsets": {
+				"from": 138640,
+				"to": 144880
+			},
+			"text": " called as Reddit. Reddit is today written in Python. Now let's focus on this name Python. In fact,"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:24,880",
+				"to": "00:02:31,040"
+			},
+			"offsets": {
+				"from": 144880,
+				"to": 151040
+			},
+			"text": " when you talk about C++ Java, these names, they have some story, right? What about Python? It's just"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:31,040",
+				"to": "00:02:36,880"
+			},
+			"offsets": {
+				"from": 151040,
+				"to": 156880
+			},
+			"text": " because this language looks like a snake. I'm not exactly the author of Python. He's a big fan of"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:36,880",
+				"to": "00:02:42,960"
+			},
+			"offsets": {
+				"from": 156880,
+				"to": 162960
+			},
+			"text": " a British comedy movie called as Monte Python's Flying Circus. And that's why he went with a name called"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:42,960",
+				"to": "00:02:48,480"
+			},
+			"offsets": {
+				"from": 162960,
+				"to": 168480
+			},
+			"text": " as Python initially. And then when everyone wanted, everyone liked it, he went for the same name. Now"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:48,480",
+				"to": "00:02:52,880"
+			},
+			"offsets": {
+				"from": 168480,
+				"to": 172880
+			},
+			"text": " can they learn Python? And the answer is yes, it is one of the easiest language to learn. And even"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:52,880",
+				"to": "00:02:58,080"
+			},
+			"offsets": {
+				"from": 172880,
+				"to": 178080
+			},
+			"text": " if you are from a non-technical background, you have not written any code, you can start with Python."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:58,080",
+				"to": "00:03:03,280"
+			},
+			"offsets": {
+				"from": 178080,
+				"to": 183280
+			},
+			"text": " What if I say Python came into picture just to help those people who don't know how to write a code?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:03,280",
+				"to": "00:03:08,880"
+			},
+			"offsets": {
+				"from": 183280,
+				"to": 188880
+			},
+			"text": " In fact, children can learn Python. It's that easy. Now Python has multiple versions. We have one"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:08,880",
+				"to": "00:03:13,200"
+			},
+			"offsets": {
+				"from": 188880,
+				"to": 193200
+			},
+			"text": " point X, we have two point X and we have three point X. And of course, we should be learning three point"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:13,200",
+				"to": "00:03:19,680"
+			},
+			"offsets": {
+				"from": 193200,
+				"to": 199680
+			},
+			"text": " X, right? That means two point X is not in the market. And the answer is no, the two point X is"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:19,680",
+				"to": "00:03:24,960"
+			},
+			"offsets": {
+				"from": 199680,
+				"to": 204960
+			},
+			"text": " still in the market. Because when three point X came into picture, it was very different from two"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:24,960",
+				"to": "00:03:29,520"
+			},
+			"offsets": {
+				"from": 204960,
+				"to": 209520
+			},
+			"text": " point X. Normally what happens in programming language, you know, when Java 8 came into picture,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:29,520",
+				"to": "00:03:35,040"
+			},
+			"offsets": {
+				"from": 209520,
+				"to": 215040
+			},
+			"text": " so it was backward compatible with Java 1.7. When Java 1.7 came into picture, it was backward"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:35,040",
+				"to": "00:03:40,240"
+			},
+			"offsets": {
+				"from": 215040,
+				"to": 220240
+			},
+			"text": " compatible with 1.6. But that's not the case with Python, you know? The two different versions"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:40,240",
+				"to": "00:03:45,520"
+			},
+			"offsets": {
+				"from": 220240,
+				"to": 225520
+			},
+			"text": " has two different way of working. And that's why we have two point X still running in the market."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:45,520",
+				"to": "00:03:50,640"
+			},
+			"offsets": {
+				"from": 225520,
+				"to": 230640
+			},
+			"text": " And it does have a support till 2020. So which one you should learn? Of course, three point X,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:50,640",
+				"to": "00:03:55,360"
+			},
+			"offsets": {
+				"from": 230640,
+				"to": 235360
+			},
+			"text": " right? Because it is new and there will be a lot of features which you can work on. So that's"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:55,360",
+				"to": "00:03:59,200"
+			},
+			"offsets": {
+				"from": 235360,
+				"to": 239200
+			},
+			"text": " the introduction from this video. In the next video, we'll talk about how to install Python,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:59,200",
+				"to": "00:04:04,880"
+			},
+			"offsets": {
+				"from": 239200,
+				"to": 244880
+			},
+			"text": " how to work with different stuff. And the entire series, we will enjoy this language. So I hope"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:04,880",
+				"to": "00:04:08,960"
+			},
+			"offsets": {
+				"from": 244880,
+				"to": 248960
+			},
+			"text": " you will be watching this series. Let me know in the comment section and do feel like what"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:08,960",
+				"to": "00:04:12,000"
+			},
+			"offsets": {
+				"from": 248960,
+				"to": 252000
+			},
+			"text": " if you're enjoying it. Thanks for watching everyone. Bye bye."
+		}
+	]
+}

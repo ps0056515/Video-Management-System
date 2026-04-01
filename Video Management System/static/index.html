@@ -1,0 +1,407 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Transcript Search (POC)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px; }
+    label { font-weight: 600; display: block; margin-top: 12px; }
+    input[type="file"], input[type="text"] { width: 100%; margin-top: 6px; }
+    input[type="text"] { padding: 10px; }
+    button { margin-top: 12px; padding: 10px 14px; border: 0; border-radius: 8px; background: #0d6efd; color: white; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .status { margin-top: 12px; padding: 10px; background: #f3f4f6; border-radius: 8px; }
+    .logs { margin-top: 10px; padding: 10px; background: #111827; color: #e5e7eb; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; max-height: 160px; overflow: auto; }
+    .answer-card { margin-top:12px; padding:14px 16px; background:#f0f9ff; border-left:4px solid #0d6efd; border-radius:8px; }
+    .answer-card.llm { background:#f0fdf4; border-left-color:#16a34a; }
+    .answer-badge { font-size:11px; color:#6b7280; margin-top:6px; }
+    .refs { margin-top:10px; }
+    .refs .heading { font-weight:600; margin-bottom:6px; }
+    .refs a, .refs button.seek-link { display:inline-block; margin: 4px 8px 4px 0; padding: 6px 10px; background:#e5e7eb; border-radius: 6px; color:#111; text-decoration:none; border: 0; font: inherit; cursor: pointer; }
+    .refs button.seek-link { text-align: center; }
+    .suggestions { margin-top:12px; }
+    .suggestions .heading { font-weight:600; margin-bottom:6px; font-size:14px; }
+    .matches a, .matches button.seek-link { color: inherit; text-decoration: underline; cursor: pointer; border: 0; background: none; font: inherit; padding: 0; }
+    .suggestions a { display:inline-block; margin: 4px 8px 4px 0; padding: 6px 10px; background:#e0e7ff; border-radius: 6px; color:#3730a3; text-decoration:none; font-size:13px; }
+    .timings { margin-top: 10px; color: #374151; font-size: 14px; }
+    video { width: 100%; max-height: 360px; margin-top: 12px; }
+    .err { color: #b91c1c; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Video Transcript Search (POC)</h2>
+  <p>Search the video transcript by keyword. Answers are generated from matching moments; optional AI (Claude/GPT) gives a short summary when API keys are set.</p>
+
+  <label>Video file (MP4/WebM/MOV/AVI)</label>
+  <input id="video" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-msvideo" />
+
+  <label>Transcript (recommended: SRT or TXT for instant ready)</label>
+  <input id="transcript" type="file" accept=".srt,.txt,text/plain,application/x-subrip" />
+
+  <button id="uploadBtn">Upload</button>
+  <div id="uploadErr" class="err"></div>
+
+  <div id="statusBox" class="status" style="display:none;"></div>
+  <div id="timings" class="timings" style="display:none;"></div>
+  <div id="logs" class="logs" style="display:none;"></div>
+
+  <video id="player" controls preload="auto" playsinline style="display:none;"></video>
+
+  <div id="qa" style="display:none;">
+    <label>Ask (keyword search over transcript)</label>
+    <input id="question" type="text" placeholder="e.g. Explain Java · What is core Java? · Why is Java famous?" />
+    <button id="askBtn">Search</button>
+    <div id="qaErr" class="err"></div>
+    <div id="answerWrap" style="display:none; margin-top:12px;">
+      <div id="answer" class="answer-card"></div>
+      <div id="answerBadge" class="answer-badge"></div>
+    </div>
+    <div id="refs" class="refs"></div>
+    <div id="suggestionsWrap" class="suggestions" style="display:none;"></div>
+    <div id="matches" style="margin-top:10px;"></div>
+  </div>
+
+  <script>
+    let videoId = null;
+    let timer = null;
+
+    const uploadBtn = document.getElementById('uploadBtn');
+    const askBtn = document.getElementById('askBtn');
+    const statusBox = document.getElementById('statusBox');
+    const logs = document.getElementById('logs');
+    const timings = document.getElementById('timings');
+    const player = document.getElementById('player');
+    const qa = document.getElementById('qa');
+    const refs = document.getElementById('refs');
+    const answer = document.getElementById('answer');
+    const answerWrap = document.getElementById('answerWrap');
+    const answerBadge = document.getElementById('answerBadge');
+    const suggestionsWrap = document.getElementById('suggestionsWrap');
+    const matches = document.getElementById('matches');
+    const uploadErr = document.getElementById('uploadErr');
+    const qaErr = document.getElementById('qaErr');
+
+    function fmtTime(sec) {
+      sec = Math.max(0, sec || 0);
+      const m = Math.floor(sec/60);
+      const s = Math.floor(sec%60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    /**
+     * Seek in <video>. MP4s with moov at the end often expose no seekable range until fully
+     * buffered — currentTime then sticks at 0. Server remuxes MP4 to faststart; this also
+     * retries and uses Media Fragments (#t=) as a fallback.
+     */
+    function seekVideo(seconds) {
+      const v = player;
+      const t = Math.max(0, Number(seconds));
+      if (!v || Number.isNaN(t) || !videoId) return;
+
+      const baseUrl = '/videos/' + videoId + '/file';
+
+      function clampTime(target) {
+        try {
+          if (v.seekable && v.seekable.length > 0) {
+            const start = v.seekable.start(0);
+            const end = v.seekable.end(v.seekable.length - 1);
+            if (Number.isFinite(start) && Number.isFinite(end) && end > start) {
+              return Math.min(Math.max(target, start), end - 0.05);
+            }
+          }
+        } catch (e) {}
+        return target;
+      }
+
+      function applySeek() {
+        const ct = clampTime(t);
+        try {
+          v.currentTime = ct;
+        } catch (e) {}
+        v.play().catch(() => {});
+      }
+
+      function reloadWithMediaFragment() {
+        try {
+          v.pause();
+          v.src = baseUrl + '#t=' + t.toFixed(2);
+          v.load();
+          v.play().catch(() => {});
+        } catch (e) {}
+      }
+
+      function verify() {
+        setTimeout(() => {
+          const ct = clampTime(t);
+          const drift = Number.isFinite(v.duration) && v.duration > 0
+            ? Math.min(Math.abs(v.currentTime - ct), Math.abs(v.currentTime - t))
+            : Math.abs(v.currentTime - t);
+          if (drift > 1.5) {
+            reloadWithMediaFragment();
+          }
+        }, 220);
+      }
+
+      function waitThenSeek(attempts) {
+        if (attempts > 90) {
+          applySeek();
+          verify();
+          return;
+        }
+        const hasMeta = v.readyState >= 1;
+        const seekableReady = v.seekable && v.seekable.length > 0;
+        if (hasMeta && (seekableReady || attempts > 45)) {
+          applySeek();
+          verify();
+          return;
+        }
+        setTimeout(() => waitThenSeek(attempts + 1), 40);
+      }
+
+      let srcOk = false;
+      try {
+        const cur = v.currentSrc || v.src || '';
+        srcOk = cur.indexOf('/videos/' + videoId + '/file') !== -1;
+      } catch (e) {}
+      if (!srcOk) {
+        v.src = baseUrl;
+        v.load();
+      }
+      waitThenSeek(0);
+    }
+
+    function showStatus(data) {
+      statusBox.style.display = 'block';
+      let line = 'Status: ' + data.status + (data.error ? (' — ' + data.error) : '');
+      if (data.progress_message) line += ' — ' + data.progress_message;
+      statusBox.textContent = line;
+
+      if (data.progress_logs && data.progress_logs.length) {
+        logs.style.display = 'block';
+        logs.innerHTML = data.progress_logs.map(l => '<div>' + l + '</div>').join('');
+        logs.scrollTop = logs.scrollHeight;
+      } else {
+        logs.style.display = 'none';
+      }
+
+      if (data.processing_timings) {
+        timings.style.display = 'block';
+        const t = data.processing_timings;
+        const parts = [];
+        if (t.extract_audio_sec != null) parts.push('Extract: ' + t.extract_audio_sec + 's');
+        if (t.stt_sec != null) parts.push('STT: ' + t.stt_sec + 's');
+        if (t.merge_sec != null) parts.push('Merge: ' + t.merge_sec + 's');
+        if (t.index_sec != null) parts.push('Index: ' + t.index_sec + 's');
+        if (t.total_sec != null) parts.push('Total: ' + t.total_sec + 's');
+        timings.textContent = 'Timings: ' + parts.join(' · ');
+      } else {
+        timings.style.display = 'none';
+      }
+
+      if (data.status === 'ready') {
+        qa.style.display = 'block';
+        player.style.display = 'block';
+        const url = '/videos/' + videoId + '/file';
+        if (player.dataset.loadedVideoId !== String(videoId)) {
+          player.src = url;
+          player.dataset.loadedVideoId = String(videoId);
+        }
+      }
+    }
+
+    function poll() {
+      fetch('/videos/' + videoId)
+        .then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(data => {
+          showStatus(data);
+          if (data.status === 'processing' || data.status === 'uploaded') {
+            timer = setTimeout(poll, 1200);
+          }
+        })
+        .catch((e) => {
+          statusBox.style.display = 'block';
+          statusBox.textContent = 'Status: waiting for server — ' + (e.message || 'network error') + ' (retrying in 3s…)';
+          timer = setTimeout(poll, 3000);
+        });
+    }
+
+    function snippetAndHighlight(text, qwords) {
+      const t = (text || '').toString();
+      const safe = t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const lower = t.toLowerCase();
+      let pos = -1;
+      for (const w of (qwords || [])) {
+        const i = lower.indexOf(w);
+        if (i >= 0 && (pos < 0 || i < pos)) pos = i;
+      }
+      const start = Math.max(0, (pos >= 0 ? pos - 120 : 0));
+      const end = Math.min(t.length, start + 420);
+      let snippet = safe.substring(start, end);
+      if (start > 0) snippet = '…' + snippet;
+      if (end < t.length) snippet = snippet + '…';
+      for (const w of (qwords || []).slice(0, 8)) {
+        const re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+        snippet = snippet.replace(re, '<mark>$1</mark>');
+      }
+      return snippet;
+    }
+
+    uploadBtn.addEventListener('click', () => {
+      const v = document.getElementById('video').files[0];
+      if (!v) { uploadErr.textContent = 'Choose a video.'; return; }
+      uploadErr.textContent = '';
+      uploadBtn.disabled = true;
+      statusBox.style.display = 'block';
+      const mb = (v.size / (1024 * 1024)).toFixed(1);
+      statusBox.textContent = 'Uploading ' + mb + ' MB — please wait. The server must receive the full file before processing starts.';
+      const form = new FormData();
+      form.append('file', v);
+      const t = document.getElementById('transcript').files[0];
+      if (t) form.append('transcript', t);
+      fetch('/videos', { method: 'POST', body: form })
+        .then(async (r) => {
+          let j = {};
+          try { j = await r.json(); } catch (_) { j = { detail: r.statusText || 'Bad response' }; }
+          return { ok: r.ok, j };
+        })
+        .then(({ ok, j }) => {
+          uploadBtn.disabled = false;
+          if (!ok) { uploadErr.textContent = j.detail || 'Upload failed'; statusBox.textContent = 'Status: failed — ' + (j.detail || ''); return; }
+          videoId = j.video_id;
+          refs.innerHTML = '';
+          answer.textContent = '';
+          answerWrap.style.display = 'none';
+          suggestionsWrap.style.display = 'none';
+          matches.innerHTML = '';
+          qaErr.textContent = '';
+          if (timer) clearTimeout(timer);
+          poll();
+        })
+        .catch(e => {
+          uploadErr.textContent = e.message || 'Upload failed';
+          statusBox.textContent = 'Status: upload failed — ' + (e.message || 'network error');
+          uploadBtn.disabled = false;
+        });
+    });
+
+    askBtn.addEventListener('click', () => {
+      const q = document.getElementById('question').value.trim();
+      if (!q || !videoId) return;
+      qaErr.textContent = '';
+      refs.innerHTML = '';
+      answer.textContent = '';
+      answerWrap.style.display = 'none';
+      suggestionsWrap.innerHTML = '';
+      matches.innerHTML = '';
+      askBtn.disabled = true;
+      fetch('/videos/' + videoId + '/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q })
+      }).then(r => r.json()).then(data => {
+        askBtn.disabled = false;
+        if (data.detail) { qaErr.textContent = data.detail; return; }
+        const outOfScope = data.scope === 'out_of_scope';
+        if (outOfScope) {
+          qaErr.textContent = data.message || 'No matches.';
+          answer.textContent = '';
+          answerWrap.style.display = 'none';
+        } else {
+          qaErr.textContent = '';
+          // Render answer (allow simple [m:ss] citations; keep safe)
+          const rawAns = (data.answer || '').toString();
+          const escAns = rawAns.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+          answer.innerHTML = escAns.replace(/\[(\d+):(\d{2})(?:[–-](\d+):(\d{2}))?\]/g, (m, m1, s1) => {
+            const sec = (parseInt(m1, 10) * 60) + parseInt(s1, 10);
+            return '<a href="#" class="cite" data-t="' + sec + '">' + m + '</a>';
+          });
+          answerWrap.style.display = 'block';
+          answer.className = 'answer-card' + (data.answer_source === 'llm' ? ' llm' : '');
+          if (data.answer_source === 'llm') {
+            answerBadge.textContent = 'Summarized from transcript with AI';
+          } else if (data.llm_meta && data.llm_meta.attempted) {
+            const p = (data.llm_meta.provider || 'ai').toUpperCase();
+            const m = data.llm_meta.model ? (' model ' + data.llm_meta.model) : '';
+            const sc = data.llm_meta.status_code != null ? (' HTTP ' + data.llm_meta.status_code) : '';
+            const er = (data.llm_meta.error || '').toString();
+            answerBadge.textContent = 'AI unavailable (' + p + m + sc + '): ' + er;
+          } else {
+            answerBadge.textContent = 'From transcript (keyword match)';
+          }
+        }
+        const r = (data.references || []).slice().sort((a, b) =>
+          (Number(a.timestamp_start) || 0) - (Number(b.timestamp_start) || 0)
+        );
+        refs.innerHTML = (r.length ? '<div class="heading">Key moments (click to jump)</div>' : '') +
+          r.map(x => {
+            const ts = Number(x.timestamp_start);
+            if (Number.isNaN(ts)) return '';
+            return '<button type="button" class="seek-link" data-seek="' + ts + '">' + fmtTime(ts) + '</button>';
+          }).filter(Boolean).join('');
+        refs.querySelectorAll('.seek-link').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            seekVideo(btn.getAttribute('data-seek'));
+          });
+        });
+        const sugg = data.suggestions || [];
+        if (sugg.length) {
+          suggestionsWrap.style.display = 'block';
+          suggestionsWrap.innerHTML = '<div class="heading">You might also ask</div>' +
+            sugg.map(s => {
+              const esc = (s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+              return '<a href="#" class="sugg-link" data-q="' + esc + '">' + esc + '</a>';
+            }).join('');
+          suggestionsWrap.querySelectorAll('.sugg-link').forEach(a => {
+            a.addEventListener('click', (e) => {
+              e.preventDefault();
+              const q = (a.getAttribute('data-q') || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<');
+              document.getElementById('question').value = q;
+              askBtn.click();
+            });
+          });
+        } else {
+          suggestionsWrap.style.display = 'none';
+        }
+        // Highlight query terms in matches and show tighter snippet
+        const qwords = q.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2);
+        const m = data.matches || [];
+        if (m.length) {
+          matches.innerHTML = '<div style="font-weight:600; margin-bottom:6px;">Top matches</div>' +
+            m.map(x => (
+              '<div style="margin-bottom:8px; padding:8px; background:#f9fafb; border-radius:8px;">' +
+                '<div><button type="button" class="seek-link" data-seek="' + Number(x.start) + '">[' + fmtTime(x.start) + ']</button> ' +
+                '<span style="color:#6b7280; font-size:12px;">(score ' + (x.score != null ? x.score.toFixed(2) : '-') + ')</span></div>' +
+                '<div style="margin-top:4px;">' + snippetAndHighlight(x.text, qwords) + '</div>' +
+              '</div>'
+            )).join('');
+          matches.querySelectorAll('.seek-link').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              seekVideo(btn.getAttribute('data-seek'));
+            });
+          });
+        } else {
+          matches.innerHTML = '';
+        }
+
+        if (!outOfScope) {
+          answer.querySelectorAll('a.cite').forEach(a => {
+            a.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              seekVideo(a.getAttribute('data-t'));
+            });
+          });
+        }
+      }).catch(e => { qaErr.textContent = e.message || 'Request failed'; askBtn.disabled = false; });
+    });
+  </script>
+</body>
+</html>

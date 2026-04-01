@@ -1,0 +1,4 @@
+# Copy to .env and fill
+#
+# Optional: Fireworks STT (fast transcription)
+FIREWORKS_API_KEY=

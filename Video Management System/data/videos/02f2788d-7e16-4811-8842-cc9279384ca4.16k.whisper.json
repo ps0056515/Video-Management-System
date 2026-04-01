@@ -1,0 +1,1198 @@
+{
+	"systeminfo": "WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "base",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"text": {
+			"ctx": 448,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"mels": 80,
+		"ftype": 9
+	},
+	"params": {
+		"model": "C:\\whispercpp\\models\\ggml-base-q5_1.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,120"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5120
+			},
+			"text": " Welcome back Aliens, my name is Evan Reddy and in this video we'll talk about the Python installation."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,120",
+				"to": "00:00:09,840"
+			},
+			"offsets": {
+				"from": 5120,
+				"to": 9840
+			},
+			"text": " The thing is we have talked about a language which is very powerful but then where you will write"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,840",
+				"to": "00:00:15,600"
+			},
+			"offsets": {
+				"from": 9840,
+				"to": 15600
+			},
+			"text": " your code. Of course, we can simply open your note pad and we can write the code which we want,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,600",
+				"to": "00:00:20,720"
+			},
+			"offsets": {
+				"from": 15600,
+				"to": 20720
+			},
+			"text": " right? So example, I can simply go back here and I can say, okay, what type of code I want to write?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,720",
+				"to": "00:00:25,920"
+			},
+			"offsets": {
+				"from": 20720,
+				"to": 25920
+			},
+			"text": " So it can be anything. It can be let's say 2 plus 3. Now when you say you want to write a code,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,920",
+				"to": "00:00:31,840"
+			},
+			"offsets": {
+				"from": 25920,
+				"to": 31840
+			},
+			"text": " it can be a calculation, a computation, so basically a normal calculation like adding to numbers"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,840",
+				"to": "00:00:38,480"
+			},
+			"offsets": {
+				"from": 31840,
+				"to": 38480
+			},
+			"text": " or deciding in which stock to invest or maybe deciding who should be the next CEO. So basically,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,480",
+				"to": "00:00:44,000"
+			},
+			"offsets": {
+				"from": 38480,
+				"to": 44000
+			},
+			"text": " the idea is if you want to write a code to design a software which can do some activities,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,000",
+				"to": "00:00:49,120"
+			},
+			"offsets": {
+				"from": 44000,
+				"to": 49120
+			},
+			"text": " we have to write a code but where? If you write the code in the note pad, of course, you're not"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,120",
+				"to": "00:00:53,920"
+			},
+			"offsets": {
+				"from": 49120,
+				"to": 53920
+			},
+			"text": " getting the output where you will get the output for this. This is tricky, right? And that's why"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,920",
+				"to": "00:00:59,440"
+			},
+			"offsets": {
+				"from": 53920,
+				"to": 59440
+			},
+			"text": " in your machine, you need a Python interpreter. So basically, we have to install some software."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,440",
+				"to": "00:01:04,400"
+			},
+			"offsets": {
+				"from": 59440,
+				"to": 64400
+			},
+			"text": " And in this machine, I don't have it. How do I verify? It's very simple. You can open your command"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,400",
+				"to": "00:01:09,280"
+			},
+			"offsets": {
+				"from": 64400,
+				"to": 69280
+			},
+			"text": " prompt. So if you're using Windows, you can use command prompt to check it or if you're using Mac"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:09,280",
+				"to": "00:01:15,360"
+			},
+			"offsets": {
+				"from": 69280,
+				"to": 75360
+			},
+			"text": " or Linux, you can open the terminal. So I'm here on command prompt and here, let me see if I have"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:15,360",
+				"to": "00:01:22,080"
+			},
+			"offsets": {
+				"from": 75360,
+				"to": 82080
+			},
+			"text": " Python. Now basically, the way you can check that is by saying Python version and if you get this"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,080",
+				"to": "00:01:27,440"
+			},
+			"offsets": {
+				"from": 82080,
+				"to": 87440
+			},
+			"text": " type of error which says Python was not found, that means in this machine, I don't have Python."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:27,440",
+				"to": "00:01:34,240"
+			},
+			"offsets": {
+				"from": 87440,
+				"to": 94240
+			},
+			"text": " Okay, with Python 3, you might also check if you do you have Python 3 installed and you can see"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:34,240",
+				"to": "00:01:38,320"
+			},
+			"offsets": {
+				"from": 94240,
+				"to": 98320
+			},
+			"text": " nothing is there. So even if you have Python installed, sometimes it will not work with the"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,320",
+				"to": "00:01:43,440"
+			},
+			"offsets": {
+				"from": 98320,
+				"to": 103440
+			},
+			"text": " Python command. It might work for the Python 3 command. So do check both versions. And in this"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:43,440",
+				"to": "00:01:48,320"
+			},
+			"offsets": {
+				"from": 103440,
+				"to": 108320
+			},
+			"text": " machine, I don't have any. So how do you get it? So the first thing we need is Python interpreter"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:48,320",
+				"to": "00:01:53,760"
+			},
+			"offsets": {
+				"from": 108320,
+				"to": 113760
+			},
+			"text": " and okay, let's say we got Python interpreter and then you can write a code there. The thing is,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:53,760",
+				"to": "00:01:59,920"
+			},
+			"offsets": {
+				"from": 113760,
+				"to": 119920
+			},
+			"text": " in the interpreter, it provides you an option of writing a code one line at a time. So of course,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:59,920",
+				"to": "00:02:07,040"
+			},
+			"offsets": {
+				"from": 119920,
+				"to": 127040
+			},
+			"text": " you can add to numbers, but what if you want to build a big project? Now, it can be a scientific"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:07,040",
+				"to": "00:02:12,160"
+			},
+			"offsets": {
+				"from": 127040,
+				"to": 132160
+			},
+			"text": " project or a AI project. Now, that's what is booming nowadays. So if you want to build a AI"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:12,160",
+				"to": "00:02:17,600"
+			},
+			"offsets": {
+				"from": 132160,
+				"to": 137600
+			},
+			"text": " project or a web application or a desktop application, where you will do it. For that, you need a"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:17,600",
+				"to": "00:02:24,320"
+			},
+			"offsets": {
+				"from": 137600,
+				"to": 144320
+			},
+			"text": " software where you can write the code, test your code, run your code, debug your code, and also"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:24,320",
+				"to": "00:02:28,720"
+			},
+			"offsets": {
+				"from": 144320,
+				"to": 148720
+			},
+			"text": " deploy your code to the cloud. Very well to it. Now, that's what we have to use something called an"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:28,720",
+				"to": "00:02:34,960"
+			},
+			"offsets": {
+				"from": 148720,
+				"to": 154960
+			},
+			"text": " IDE, which stands for integrated development environment. Now, for Python, we have a lot of options."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:34,960",
+				"to": "00:02:40,240"
+			},
+			"offsets": {
+				"from": 154960,
+				"to": 160240
+			},
+			"text": " Now, one is very famous, which is your pycharm. Now, this is from JetBrains. Again, in this video,"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:40,240",
+				"to": "00:02:47,280"
+			},
+			"offsets": {
+				"from": 160240,
+				"to": 167280
+			},
+			"text": " I will show you how to install Python interpreter and the pycharm. So let's start with the interpreter."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:47,280",
+				"to": "00:02:52,080"
+			},
+			"offsets": {
+				"from": 167280,
+				"to": 172080
+			},
+			"text": " So what you will do is, in fact, in the updated version of Windows, when you say Python"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:52,080",
+				"to": "00:02:57,440"
+			},
+			"offsets": {
+				"from": 172080,
+				"to": 177440
+			},
+			"text": " Enter, it will open the Microsoft Store, but let's say if you don't have this configured,"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:57,440",
+				"to": "00:03:03,040"
+			},
+			"offsets": {
+				"from": 177440,
+				"to": 183040
+			},
+			"text": " that's fine. What you can do is you can just go to Google and search for Python download."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:03,040",
+				"to": "00:03:07,200"
+			},
+			"offsets": {
+				"from": 183040,
+				"to": 187200
+			},
+			"text": " So you can say, this is the option you will get. So of course, the first website says Python,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:07,200",
+				"to": "00:03:11,360"
+			},
+			"offsets": {
+				"from": 187200,
+				"to": 191360
+			},
+			"text": " you can download it from here. Now, in the upcoming videos, you might see a different version"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:11,360",
+				"to": "00:03:15,120"
+			},
+			"offsets": {
+				"from": 191360,
+				"to": 195120
+			},
+			"text": " of Python install, and that's completely fine because in the version difference, you will not"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:15,120",
+				"to": "00:03:20,080"
+			},
+			"offsets": {
+				"from": 195120,
+				"to": 200080
+			},
+			"text": " find a lot of changes. So even those things, those code will work here. Okay, so you can go for"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:20,080",
+				"to": "00:03:26,160"
+			},
+			"offsets": {
+				"from": 200080,
+				"to": 206160
+			},
+			"text": " Python 3.12, which is the latest version, I feel. So if I click on download, so you can see,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:26,160",
+				"to": "00:03:33,200"
+			},
+			"offsets": {
+				"from": 206160,
+				"to": 213200
+			},
+			"text": " we got download Python 3.12, so you can download this version. 13 is into pre-release, so don't use"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:33,200",
+				"to": "00:03:42,000"
+			},
+			"offsets": {
+				"from": 213200,
+				"to": 222000
+			},
+			"text": " studying as this point. We got 12, which is 13.3.12. So we can click here and say download. Okay,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:42,000",
+				"to": "00:03:46,960"
+			},
+			"offsets": {
+				"from": 222000,
+				"to": 226960
+			},
+			"text": " so you can see it is downloading and downloading complete. I feel, yeah, that's done. Now,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:46,960",
+				"to": "00:03:52,960"
+			},
+			"offsets": {
+				"from": 226960,
+				"to": 232960
+			},
+			"text": " depend upon which OS you have Windows, Linux, or Mac, depend upon that you can choose from here."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:52,960",
+				"to": "00:03:58,160"
+			},
+			"offsets": {
+				"from": 232960,
+				"to": 238160
+			},
+			"text": " So you can say we have different options here. And yeah, so that's a thing. So let me click on"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:58,160",
+				"to": "00:04:02,560"
+			},
+			"offsets": {
+				"from": 238160,
+				"to": 242560
+			},
+			"text": " this and install. So basically, I don't have this install. So I will just click here, and now this"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:02,560",
+				"to": "00:04:06,960"
+			},
+			"offsets": {
+				"from": 242560,
+				"to": 246960
+			},
+			"text": " will install this software. Okay, so you can see, we have an option here, which is install now,"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:06,960",
+				"to": "00:04:11,680"
+			},
+			"offsets": {
+				"from": 246960,
+				"to": 251680
+			},
+			"text": " or customize. I will go for simple installation. But before doing that, I also want to"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:11,680",
+				"to": "00:04:17,280"
+			},
+			"offsets": {
+				"from": 251680,
+				"to": 257280
+			},
+			"text": " say add Python.exe to the path. Basically, even if you have installed, maybe whenever you open a"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:17,280",
+				"to": "00:04:23,760"
+			},
+			"offsets": {
+				"from": 257280,
+				"to": 263760
+			},
+			"text": " different folder, Python may not be available there. So if you do this, add a Python.exe to your path,"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:23,760",
+				"to": "00:04:28,640"
+			},
+			"offsets": {
+				"from": 263760,
+				"to": 268640
+			},
+			"text": " you don't have to manually search for the installation. So you can click on this install now,"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:28,640",
+				"to": "00:04:34,800"
+			},
+			"offsets": {
+				"from": 268640,
+				"to": 274800
+			},
+			"text": " and it will take some time. Now, if you skip that step of add to the path, then you have to manually"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:34,800",
+				"to": "00:04:38,720"
+			},
+			"offsets": {
+				"from": 274800,
+				"to": 278720
+			},
+			"text": " add the path. But anyway, when you do the add to path, you don't have to do the next, the other"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:38,720",
+				"to": "00:04:44,240"
+			},
+			"offsets": {
+				"from": 278720,
+				"to": 284240
+			},
+			"text": " steps. So by the time it is a killing installed, what we can do is we can also get the PyCharm"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:44,240",
+				"to": "00:04:50,320"
+			},
+			"offsets": {
+				"from": 284240,
+				"to": 290320
+			},
+			"text": " downloads done. So I will search for PyCharm. Now, PyCharm is from JetBrains, which is a very famous"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:50,320",
+				"to": "00:04:55,600"
+			},
+			"offsets": {
+				"from": 290320,
+				"to": 295600
+			},
+			"text": " company for the IDs and software tools. So it helps developers. Now, basically, you can also use"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:55,600",
+				"to": "00:05:01,440"
+			},
+			"offsets": {
+				"from": 295600,
+				"to": 301440
+			},
+			"text": " VS code for Python. You can also use anaconda or IDLA, which is the interpreter and yeah, many more."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:01,440",
+				"to": "00:05:07,040"
+			},
+			"offsets": {
+				"from": 301440,
+				"to": 307040
+			},
+			"text": " So I will just click on this. I will say download PyCharm. The thing is, when you download,"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:07,040",
+				"to": "00:05:13,040"
+			},
+			"offsets": {
+				"from": 307040,
+				"to": 313040
+			},
+			"text": " or when you get to the PyCharm, it's not actually free. Okay. Now, that's a twist, right? So we have two"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:13,040",
+				"to": "00:05:17,120"
+			},
+			"offsets": {
+				"from": 313040,
+				"to": 317120
+			},
+			"text": " versions then. One is a paid version, one is a free version. So I would encourage you to go for the"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:17,120",
+				"to": "00:05:21,600"
+			},
+			"offsets": {
+				"from": 317120,
+				"to": 321600
+			},
+			"text": " free version. But yes, once you become a professional, once you're working for a company, then it makes"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:21,600",
+				"to": "00:05:27,360"
+			},
+			"offsets": {
+				"from": 321600,
+				"to": 327360
+			},
+			"text": " sense to use the paid version. So this is the website. And as I mentioned, this is developed by JetBrains,"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:27,360",
+				"to": "00:05:33,520"
+			},
+			"offsets": {
+				"from": 327360,
+				"to": 333520
+			},
+			"text": " which is the website here. It's also the company. And we also have a community version. So if you"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:33,520",
+				"to": "00:05:38,160"
+			},
+			"offsets": {
+				"from": 333520,
+				"to": 338160
+			},
+			"text": " want the community version, you can scroll down and you can see we have two different versions,"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:38,160",
+				"to": "00:05:43,760"
+			},
+			"offsets": {
+				"from": 338160,
+				"to": 343760
+			},
+			"text": " professional and community. I will click on the community version. If you go for the professional"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:43,760",
+				"to": "00:05:48,960"
+			},
+			"offsets": {
+				"from": 343760,
+				"to": 348960
+			},
+			"text": " version, you will get trial for one month. So you decide if you want to use it or not, but I will"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:48,960",
+				"to": "00:05:52,960"
+			},
+			"offsets": {
+				"from": 348960,
+				"to": 352960
+			},
+			"text": " encourage you to use the community version. So this is going to be downloaded. Let me go back to"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:52,960",
+				"to": "00:06:00,240"
+			},
+			"offsets": {
+				"from": 352960,
+				"to": 360240
+			},
+			"text": " my Python setup and looks like Python setup is completed. Let me click on close. So setup is complete."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:00,240",
+				"to": "00:06:05,120"
+			},
+			"offsets": {
+				"from": 360240,
+				"to": 365120
+			},
+			"text": " How do I verify? Again, we have to go to command prompt. Now one thing to remember, even if you have"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:05,120",
+				"to": "00:06:10,800"
+			},
+			"offsets": {
+				"from": 365120,
+				"to": 370800
+			},
+			"text": " installed a Python and if you'd actually do this, it may not work. So you have to reopen your command"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:10,800",
+				"to": "00:06:18,400"
+			},
+			"offsets": {
+				"from": 370800,
+				"to": 378400
+			},
+			"text": " prompt. So now if I say CMD, and let me try now Python version, and you can see we got Python"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:18,400",
+				"to": "00:06:21,600"
+			},
+			"offsets": {
+				"from": 378400,
+				"to": 381600
+			},
+			"text": " installed this time. We are getting a version number. We're not getting that error, which was"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:21,600",
+				"to": "00:06:26,720"
+			},
+			"offsets": {
+				"from": 381600,
+				"to": 386720
+			},
+			"text": " getting earlier. So yeah, Python is installed. Now, how do I test it? It's very simple. You simply"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:26,720",
+				"to": "00:06:30,960"
+			},
+			"offsets": {
+				"from": 386720,
+				"to": 390960
+			},
+			"text": " say Python. It will open the interpreter. Now, this is where you can write a code. Of course,"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:30,960",
+				"to": "00:06:36,000"
+			},
+			"offsets": {
+				"from": 390960,
+				"to": 396000
+			},
+			"text": " doesn't look good. Maybe you need a software where you will find, in fact, if you have learned some"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:36,000",
+				"to": "00:06:41,200"
+			},
+			"offsets": {
+				"from": 396000,
+				"to": 401200
+			},
+			"text": " other languages, you can write the code. You can see the project. You can run the code. We'll see"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:41,200",
+				"to": "00:06:47,120"
+			},
+			"offsets": {
+				"from": 401200,
+				"to": 407120
+			},
+			"text": " that in Python. But here you can see we got the interpreter. And here I can simply add those two"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:47,120",
+				"to": "00:06:53,920"
+			},
+			"offsets": {
+				"from": 407120,
+				"to": 413920
+			},
+			"text": " numbers. It is working. So you can do calculations, computations, whatever you can do in this prompt."
+		},
+		{
+			"timestamps": {
+				"from": "00:06:53,920",
+				"to": "00:06:58,640"
+			},
+			"offsets": {
+				"from": 413920,
+				"to": 418640
+			},
+			"text": " Apart from this, if you want to open Python, you can also search for Python. So you can see it will"
+		},
+		{
+			"timestamps": {
+				"from": "00:06:58,640",
+				"to": "00:07:03,920"
+			},
+			"offsets": {
+				"from": 418640,
+				"to": 423920
+			},
+			"text": " also give you an app. So you can also use this one. This is the IDLE from Python. In fact,"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:03,920",
+				"to": "00:07:09,920"
+			},
+			"offsets": {
+				"from": 423920,
+				"to": 429920
+			},
+			"text": " IDLE looks like something like this. So this is the Python interpreter. You can also use IDLE. I know"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:09,920",
+				"to": "00:07:14,400"
+			},
+			"offsets": {
+				"from": 429920,
+				"to": 434400
+			},
+			"text": " wide theme. A lot of people don't like it. But for YouTube videos, you know, it makes sense to have"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:14,400",
+				"to": "00:07:20,640"
+			},
+			"offsets": {
+				"from": 434400,
+				"to": 440640
+			},
+			"text": " a light theme. It looks good. It also encourages you to learn more. But anyway, that's your choice"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:20,640",
+				"to": "00:07:25,680"
+			},
+			"offsets": {
+				"from": 440640,
+				"to": 445680
+			},
+			"text": " if you want to use a white or black or dark. Especially for me, I prefer to use dark theme when"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:25,680",
+				"to": "00:07:30,480"
+			},
+			"offsets": {
+				"from": 445680,
+				"to": 450480
+			},
+			"text": " I'm coding and for videos, I prefer white themes. Anyway, that's a different debate. So I can just"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:30,480",
+				"to": "00:07:34,400"
+			},
+			"offsets": {
+				"from": 450480,
+				"to": 454400
+			},
+			"text": " use this. I can also say two plus three here. I'm not sure if the font is visible, but that's not"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:34,400",
+				"to": "00:07:40,400"
+			},
+			"offsets": {
+				"from": 454400,
+				"to": 460400
+			},
+			"text": " important. If I say two plus three enter, okay, we got syntax error again, I will say two point"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:40,400",
+				"to": "00:07:44,240"
+			},
+			"offsets": {
+				"from": 460400,
+				"to": 464240
+			},
+			"text": " three. I think I've entered something weird. Okay, so you can see we got five there. So yeah,"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:44,240",
+				"to": "00:07:49,040"
+			},
+			"offsets": {
+				"from": 464240,
+				"to": 469040
+			},
+			"text": " you can do this here. You can do that here or in the command prompt, which we have opened earlier."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:49,040",
+				"to": "00:07:53,840"
+			},
+			"offsets": {
+				"from": 469040,
+				"to": 473840
+			},
+			"text": " But what about the pie charm? So we got the pie charm installation done. So you can see we got"
+		},
+		{
+			"timestamps": {
+				"from": "00:07:53,840",
+				"to": "00:07:58,480"
+			},
+			"offsets": {
+				"from": 473840,
+				"to": 478480
+			},
+			"text": " pie charm download complete. I will click on that taking some time. And if you can see, yes."
+		},
+		{
+			"timestamps": {
+				"from": "00:07:58,480",
+				"to": "00:08:03,600"
+			},
+			"offsets": {
+				"from": 478480,
+				"to": 483600
+			},
+			"text": " Okay, now setup is very simple here. You just have to say next next. It will detect the Python as"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:03,600",
+				"to": "00:08:10,400"
+			},
+			"offsets": {
+				"from": 483600,
+				"to": 490400
+			},
+			"text": " well. They set up. I'll click on next. Install. Again, we'll take some time. Okay, looks like a"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:10,400",
+				"to": "00:08:15,520"
+			},
+			"offsets": {
+				"from": 490400,
+				"to": 495520
+			},
+			"text": " bulky software is doing a lot of extraction. But that's a thing with IDs, you know, they are bulky."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:15,520",
+				"to": "00:08:19,120"
+			},
+			"offsets": {
+				"from": 495520,
+				"to": 499120
+			},
+			"text": " Otherwise, you can also use VS code if you want. That's your personal choice. Everything which"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:19,120",
+				"to": "00:08:25,280"
+			},
+			"offsets": {
+				"from": 499120,
+				"to": 505280
+			},
+			"text": " we are doing in pie charm or on the ideally, it will also work on VS code. Okay, setup complete."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:25,280",
+				"to": "00:08:32,240"
+			},
+			"offsets": {
+				"from": 505280,
+				"to": 512240
+			},
+			"text": " And I can also say run here from here or I can simply click on finish. Let me open pie charm,"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:32,240",
+				"to": "00:08:38,480"
+			},
+			"offsets": {
+				"from": 512240,
+				"to": 518480
+			},
+			"text": " taking some time again. Okay, don't want to import these settings and import. Click on, okay."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:38,480",
+				"to": "00:08:42,720"
+			},
+			"offsets": {
+				"from": 518480,
+				"to": 522720
+			},
+			"text": " So basically, I'm using pie charm on this machine for the first time. So you will get some extra"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:42,720",
+				"to": "00:08:47,760"
+			},
+			"offsets": {
+				"from": 522720,
+				"to": 527760
+			},
+			"text": " problems. Okay, so what you can do here is you can create a project. You can name any project."
+		},
+		{
+			"timestamps": {
+				"from": "00:08:47,760",
+				"to": "00:08:54,720"
+			},
+			"offsets": {
+				"from": 527760,
+				"to": 534720
+			},
+			"text": " You can name anything you want. I can click on create and voila, you got your project here. So this"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:54,720",
+				"to": "00:08:59,760"
+			},
+			"offsets": {
+				"from": 534720,
+				"to": 539760
+			},
+			"text": " is how the pie charm looks like. And that's your Python code. Again, don't get confused with the code"
+		},
+		{
+			"timestamps": {
+				"from": "00:08:59,760",
+				"to": "00:09:05,680"
+			},
+			"offsets": {
+				"from": 539760,
+				"to": 545680
+			},
+			"text": " here. We'll understand this one step by step. But this is your Python code here. You can even run"
+		},
+		{
+			"timestamps": {
+				"from": "00:09:05,680",
+				"to": "00:09:10,400"
+			},
+			"offsets": {
+				"from": 545680,
+				"to": 550400
+			},
+			"text": " this if you want, but it will take some time. Anyway, we are going to see the pie charm. How to use it"
+		},
+		{
+			"timestamps": {
+				"from": "00:09:10,400",
+				"to": "00:09:14,160"
+			},
+			"offsets": {
+				"from": 550400,
+				"to": 554160
+			},
+			"text": " later in the course. So yeah, that's it from this video where we have the setup for the Python"
+		},
+		{
+			"timestamps": {
+				"from": "00:09:14,160",
+				"to": "00:09:19,200"
+			},
+			"offsets": {
+				"from": 554160,
+				"to": 559200
+			},
+			"text": " computer and pie charm. So if you are enjoying this series, make sure that you hit that subscribe"
+		},
+		{
+			"timestamps": {
+				"from": "00:09:19,200",
+				"to": "00:09:24,240"
+			},
+			"offsets": {
+				"from": 559200,
+				"to": 564240
+			},
+			"text": " button and also hit the bell icon because that's how you will know when I upload the other videos on"
+		},
+		{
+			"timestamps": {
+				"from": "00:09:24,240",
+				"to": "00:09:25,840"
+			},
+			"offsets": {
+				"from": 564240,
+				"to": 565840
+			},
+			"text": " the platform."
+		}
+	]
+}

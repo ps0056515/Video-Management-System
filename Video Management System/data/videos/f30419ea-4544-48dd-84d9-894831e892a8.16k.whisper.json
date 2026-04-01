@@ -1,0 +1,978 @@
+{
+	"systeminfo": "WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "base",
+		"multilingual": true,
+		"vocab": 51865,
+		"audio": {
+			"ctx": 1500,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"text": {
+			"ctx": 448,
+			"state": 512,
+			"head": 8,
+			"layer": 6
+		},
+		"mels": 80,
+		"ftype": 9
+	},
+	"params": {
+		"model": "C:\\whispercpp\\models\\ggml-base-q5_1.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,720"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3720
+			},
+			"text": " Welcome back, Aliens, my name is Devind Reddy and in this video we're going to talk"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,720",
+				"to": "00:00:05,560"
+			},
+			"offsets": {
+				"from": 3720,
+				"to": 5560
+			},
+			"text": " about core Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,560",
+				"to": "00:00:09,880"
+			},
+			"offsets": {
+				"from": 5560,
+				"to": 9880
+			},
+			"text": " In this particular course which is a lengthy video, you're going to learn everything from"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,880",
+				"to": "00:00:12,800"
+			},
+			"offsets": {
+				"from": 9880,
+				"to": 12800
+			},
+			"text": " the basics of core Java to the end of core Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,800",
+				"to": "00:00:15,920"
+			},
+			"offsets": {
+				"from": 12800,
+				"to": 15920
+			},
+			"text": " Now this is not the first time I'm uploading the video on Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,920",
+				"to": "00:00:20,800"
+			},
+			"offsets": {
+				"from": 15920,
+				"to": 20800
+			},
+			"text": " If you can see from last few years, you will find multiple Java, playlist and multiple"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,800",
+				"to": "00:00:22,200"
+			},
+			"offsets": {
+				"from": 20800,
+				"to": 22200
+			},
+			"text": " Java full-fledged video."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,200",
+				"to": "00:00:23,200"
+			},
+			"offsets": {
+				"from": 22200,
+				"to": 23200
+			},
+			"text": " But we all know, right?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,200",
+				"to": "00:00:28,600"
+			},
+			"offsets": {
+				"from": 23200,
+				"to": 28600
+			},
+			"text": " The quality of videos are going up every day plus the number of features being added to"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,600",
+				"to": "00:00:34,360"
+			},
+			"offsets": {
+				"from": 28600,
+				"to": 34360
+			},
+			"text": " a language is going up and that's the reason I'm going to re-record the entire course."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,360",
+				"to": "00:00:38,280"
+			},
+			"offsets": {
+				"from": 34360,
+				"to": 38280
+			},
+			"text": " Now this is a full-fledged course and that's why it's so lengthy, but you cannot finish"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,280",
+				"to": "00:00:44,160"
+			},
+			"offsets": {
+				"from": 38280,
+				"to": 44160
+			},
+			"text": " the entire course in one day, even if it says 12 hours or 13 hours, it will take time."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,160",
+				"to": "00:00:45,640"
+			},
+			"offsets": {
+				"from": 44160,
+				"to": 45640
+			},
+			"text": " Now let's talk about Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,640",
+				"to": "00:00:47,320"
+			},
+			"offsets": {
+				"from": 45640,
+				"to": 47320
+			},
+			"text": " Now why Java is so famous?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,320",
+				"to": "00:00:51,760"
+			},
+			"offsets": {
+				"from": 47320,
+				"to": 51760
+			},
+			"text": " Now if you see the programming index, the top five programming language, you will always"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:51,760",
+				"to": "00:00:57,880"
+			},
+			"offsets": {
+				"from": 51760,
+				"to": 57880
+			},
+			"text": " find Java there, maybe at the first position or at the fourth position, you will find Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,880",
+				"to": "00:01:03,480"
+			},
+			"offsets": {
+				"from": 57880,
+				"to": 63480
+			},
+			"text": " Why Java is so famous is because Java has multiple features which helps it to be used in the"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,480",
+				"to": "00:01:04,480"
+			},
+			"offsets": {
+				"from": 63480,
+				"to": 64480
+			},
+			"text": " enterprise market."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,480",
+				"to": "00:01:08,760"
+			},
+			"offsets": {
+				"from": 64480,
+				"to": 68760
+			},
+			"text": " I mean, not just enterprise market, it can be used for mobile development, web development"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:08,760",
+				"to": "00:01:11,240"
+			},
+			"offsets": {
+				"from": 68760,
+				"to": 71240
+			},
+			"text": " and of course, enterprise application."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:11,240",
+				"to": "00:01:15,200"
+			},
+			"offsets": {
+				"from": 71240,
+				"to": 75200
+			},
+			"text": " And most of the big companies, if you go there, they are using Java as their preferred"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:15,200",
+				"to": "00:01:16,200"
+			},
+			"offsets": {
+				"from": 75200,
+				"to": 76200
+			},
+			"text": " language."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:16,200",
+				"to": "00:01:21,760"
+			},
+			"offsets": {
+				"from": 76200,
+				"to": 81760
+			},
+			"text": " Now in Java, we have a technology called JVM and it's not just Java, we have multiple"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:21,760",
+				"to": "00:01:23,600"
+			},
+			"offsets": {
+				"from": 81760,
+				"to": 83600
+			},
+			"text": " languages running on JVM."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,600",
+				"to": "00:01:28,440"
+			},
+			"offsets": {
+				"from": 83600,
+				"to": 88440
+			},
+			"text": " So even if you are working on some other languages, let's say Kotlin, Scala, Groovy, ultimately"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:28,440",
+				"to": "00:01:30,760"
+			},
+			"offsets": {
+				"from": 88440,
+				"to": 90760
+			},
+			"text": " you're working on Java technology."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:30,760",
+				"to": "00:01:36,000"
+			},
+			"offsets": {
+				"from": 90760,
+				"to": 96000
+			},
+			"text": " And that's why if you learn Java, it is much easier for you to jump to different languages."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,000",
+				"to": "00:01:40,040"
+			},
+			"offsets": {
+				"from": 96000,
+				"to": 100040
+			},
+			"text": " And I have also observed irrespective of which interior you are going for."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:40,040",
+				"to": "00:01:44,120"
+			},
+			"offsets": {
+				"from": 100040,
+				"to": 104120
+			},
+			"text": " It can be for development or testing and that doesn't matter which language you are working"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:44,120",
+				"to": "00:01:45,120"
+			},
+			"offsets": {
+				"from": 104120,
+				"to": 105120
+			},
+			"text": " on there."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,120",
+				"to": "00:01:51,760"
+			},
+			"offsets": {
+				"from": 105120,
+				"to": 111760
+			},
+			"text": " Maybe Python, C#, C++, they might ask you Java questions because most of the interior questions"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:51,760",
+				"to": "00:01:57,160"
+			},
+			"offsets": {
+				"from": 111760,
+				"to": 117160
+			},
+			"text": " are based on Java because they feel that if you know Java, that means you know other languages"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:57,160",
+				"to": "00:02:00,520"
+			},
+			"offsets": {
+				"from": 117160,
+				"to": 120520
+			},
+			"text": " as well, or you can learn other languages easily."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:00,520",
+				"to": "00:02:04,160"
+			},
+			"offsets": {
+				"from": 120520,
+				"to": 124160
+			},
+			"text": " As for my experience or did I forgot to introduce myself?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:04,160",
+				"to": "00:02:05,160"
+			},
+			"offsets": {
+				"from": 124160,
+				"to": 125160
+			},
+			"text": " My name is Evan Reddy."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:05,160",
+				"to": "00:02:10,080"
+			},
+			"offsets": {
+				"from": 125160,
+				"to": 130080
+			},
+			"text": " I'm a corporate trainer, software developer and currently focusing more on blockchain."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:10,080",
+				"to": "00:02:11,080"
+			},
+			"offsets": {
+				"from": 130080,
+				"to": 131080
+			},
+			"text": " But Java is my first love."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:11,080",
+				"to": "00:02:13,400"
+			},
+			"offsets": {
+				"from": 131080,
+				"to": 133400
+			},
+			"text": " So I'm working on Java from last 12 years."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:13,400",
+				"to": "00:02:17,960"
+			},
+			"offsets": {
+				"from": 133400,
+				"to": 137960
+			},
+			"text": " I've made multiple courses on Java on YouTube and different platforms."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:17,960",
+				"to": "00:02:23,200"
+			},
+			"offsets": {
+				"from": 137960,
+				"to": 143200
+			},
+			"text": " And yeah, I can teach Java any day, any time, yeah, sometimes I have to watch my own videos"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:23,200",
+				"to": "00:02:24,560"
+			},
+			"offsets": {
+				"from": 143200,
+				"to": 144560
+			},
+			"text": " to revise the concept."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:24,560",
+				"to": "00:02:28,760"
+			},
+			"offsets": {
+				"from": 144560,
+				"to": 148760
+			},
+			"text": " But the thing is, I love Java and with this experience, I'm making the entire course."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:28,760",
+				"to": "00:02:30,280"
+			},
+			"offsets": {
+				"from": 148760,
+				"to": 150280
+			},
+			"text": " I was talking about my experience, right?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:30,280",
+				"to": "00:02:32,400"
+			},
+			"offsets": {
+				"from": 150280,
+				"to": 152400
+			},
+			"text": " In fact, I have learned multiple languages."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:32,400",
+				"to": "00:02:36,160"
+			},
+			"offsets": {
+				"from": 152400,
+				"to": 156160
+			},
+			"text": " In this all 12 years, maybe have worked on 12 different languages."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:36,160",
+				"to": "00:02:42,360"
+			},
+			"offsets": {
+				"from": 156160,
+				"to": 162360
+			},
+			"text": " You can name it, maybe C++, C, Python, Java, JavaScript, Go language."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:42,360",
+				"to": "00:02:46,880"
+			},
+			"offsets": {
+				"from": 162360,
+				"to": 166880
+			},
+			"text": " So I love most of the languages, some languages that learn just for the projects."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:46,880",
+				"to": "00:02:52,000"
+			},
+			"offsets": {
+				"from": 166880,
+				"to": 172000
+			},
+			"text": " But then, when I was learning those languages, I was feeling hate, it's so easy."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:52,000",
+				"to": "00:02:54,320"
+			},
+			"offsets": {
+				"from": 172000,
+				"to": 174320
+			},
+			"text": " It's because I have learned Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:54,320",
+				"to": "00:02:56,720"
+			},
+			"offsets": {
+				"from": 174320,
+				"to": 176720
+			},
+			"text": " Yes, people say Java is difficult."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:56,720",
+				"to": "00:02:58,560"
+			},
+			"offsets": {
+				"from": 176720,
+				"to": 178560
+			},
+			"text": " Yes, to start with, it is difficult."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:58,560",
+				"to": "00:03:03,680"
+			},
+			"offsets": {
+				"from": 178560,
+				"to": 183680
+			},
+			"text": " Maybe if you want to learn Java is your first language, it kind of difficult because if"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:03,680",
+				"to": "00:03:07,080"
+			},
+			"offsets": {
+				"from": 183680,
+				"to": 187080
+			},
+			"text": " you're coming from other languages, let's say Python or JavaScript."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:07,080",
+				"to": "00:03:11,560"
+			},
+			"offsets": {
+				"from": 187080,
+				"to": 191560
+			},
+			"text": " And if you want to print one statement, you can actually see that in one line."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:11,560",
+				"to": "00:03:12,560"
+			},
+			"offsets": {
+				"from": 191560,
+				"to": 192560
+			},
+			"text": " That's not the case with Java, right?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:12,560",
+				"to": "00:03:14,320"
+			},
+			"offsets": {
+				"from": 192560,
+				"to": 194320
+			},
+			"text": " You have to write five lines of code."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:14,320",
+				"to": "00:03:20,040"
+			},
+			"offsets": {
+				"from": 194320,
+				"to": 200040
+			},
+			"text": " Yes, once you make a big application, the number of lines will remain almost same, okay?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:20,040",
+				"to": "00:03:22,640"
+			},
+			"offsets": {
+				"from": 200040,
+				"to": 202640
+			},
+			"text": " So Java is difficult, yes, just to start with."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:22,640",
+				"to": "00:03:26,520"
+			},
+			"offsets": {
+				"from": 202640,
+				"to": 206520
+			},
+			"text": " But the thing is Java is one of the most readable language."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:26,520",
+				"to": "00:03:31,760"
+			},
+			"offsets": {
+				"from": 206520,
+				"to": 211760
+			},
+			"text": " What I mean by that is, if you are looking at someone else code, you can read the Java code"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:31,760",
+				"to": "00:03:33,240"
+			},
+			"offsets": {
+				"from": 211760,
+				"to": 213240
+			},
+			"text": " line by line."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:33,240",
+				"to": "00:03:36,320"
+			},
+			"offsets": {
+				"from": 213240,
+				"to": 216320
+			},
+			"text": " That's not true with other languages, okay?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:36,320",
+				"to": "00:03:39,360"
+			},
+			"offsets": {
+				"from": 216320,
+				"to": 219360
+			},
+			"text": " So Java is great in that terms, Java is maintainable."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:39,360",
+				"to": "00:03:43,480"
+			},
+			"offsets": {
+				"from": 219360,
+				"to": 223480
+			},
+			"text": " And maybe that's why most of the industries are preferring to use Java."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:43,480",
+				"to": "00:03:44,920"
+			},
+			"offsets": {
+				"from": 223480,
+				"to": 224920
+			},
+			"text": " Now Java has multiple features."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:44,920",
+				"to": "00:03:48,520"
+			},
+			"offsets": {
+				"from": 224920,
+				"to": 228520
+			},
+			"text": " We'll talk about those features later, but just to name them, we got what I which is"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:48,520",
+				"to": "00:03:52,400"
+			},
+			"offsets": {
+				"from": 228520,
+				"to": 232400
+			},
+			"text": " right once run anywhere, which supports multiple multithreads."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:52,400",
+				"to": "00:03:54,000"
+			},
+			"offsets": {
+				"from": 232400,
+				"to": 234000
+			},
+			"text": " It has a collection API concept."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:54,000",
+				"to": "00:03:55,920"
+			},
+			"offsets": {
+				"from": 234000,
+				"to": 235920
+			},
+			"text": " You can handle the exceptions."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:55,920",
+				"to": "00:03:59,360"
+			},
+			"offsets": {
+				"from": 235920,
+				"to": 239360
+			},
+			"text": " And we are going to learn everything in this particular course."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:59,360",
+				"to": "00:04:05,200"
+			},
+			"offsets": {
+				"from": 239360,
+				"to": 245200
+			},
+			"text": " Now, just to go for the history of Java, Java was made in 1995 by Sun Microsystem."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:05,200",
+				"to": "00:04:09,800"
+			},
+			"offsets": {
+				"from": 245200,
+				"to": 249800
+			},
+			"text": " And it was led by the team of James Gosling later on, Oracle bought Sun."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:09,800",
+				"to": "00:04:13,520"
+			},
+			"offsets": {
+				"from": 249800,
+				"to": 253520
+			},
+			"text": " And now the trademark of Java belongs to Oracle."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:13,520",
+				"to": "00:04:19,920"
+			},
+			"offsets": {
+				"from": 253520,
+				"to": 259920
+			},
+			"text": " Yes, in between Oracle did some messed up things with Java, but yeah, they are back on track."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:19,920",
+				"to": "00:04:23,840"
+			},
+			"offsets": {
+				"from": 259920,
+				"to": 263840
+			},
+			"text": " And the beauty is Java is getting updated in every six months."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:23,840",
+				"to": "00:04:30,480"
+			},
+			"offsets": {
+				"from": 263840,
+				"to": 270480
+			},
+			"text": " Not the major updates, but they are working hard to make Java as a most powerful language."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:30,480",
+				"to": "00:04:32,480"
+			},
+			"offsets": {
+				"from": 270480,
+				"to": 272480
+			},
+			"text": " So I hope you are excited for the entire course."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:32,480",
+				"to": "00:04:36,600"
+			},
+			"offsets": {
+				"from": 272480,
+				"to": 276600
+			},
+			"text": " We are going to start from the basic as I mentioned, and you will learn a lot of different"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:36,600",
+				"to": "00:04:37,600"
+			},
+			"offsets": {
+				"from": 276600,
+				"to": 277600
+			},
+			"text": " stuff."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:37,600",
+				"to": "00:04:41,440"
+			},
+			"offsets": {
+				"from": 277600,
+				"to": 281440
+			},
+			"text": " This is not about completing the entire course in one day."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:41,440",
+				"to": "00:04:44,480"
+			},
+			"offsets": {
+				"from": 281440,
+				"to": 284480
+			},
+			"text": " You can use a timeline to jump between these sections."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:44,480",
+				"to": "00:04:47,600"
+			},
+			"offsets": {
+				"from": 284480,
+				"to": 287600
+			},
+			"text": " And also with this, we also have a code there."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:47,600",
+				"to": "00:04:51,600"
+			},
+			"offsets": {
+				"from": 287600,
+				"to": 291600
+			},
+			"text": " So in the description, you will find the link, GitHub link, where you can access all the"
+		},
+		{
+			"timestamps": {
+				"from": "00:04:51,600",
+				"to": "00:04:52,600"
+			},
+			"offsets": {
+				"from": 291600,
+				"to": 292600
+			},
+			"text": " codes."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:52,600",
+				"to": "00:04:55,800"
+			},
+			"offsets": {
+				"from": 292600,
+				"to": 295800
+			},
+			"text": " And maybe it will help, it will be helpful for you to write this code."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:55,800",
+				"to": "00:04:56,640"
+			},
+			"offsets": {
+				"from": 295800,
+				"to": 296640
+			},
+			"text": " So let's start the journey."
+		}
+	]
+}
